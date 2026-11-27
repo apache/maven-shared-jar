@@ -105,17 +105,15 @@ class JarAnalyzerTest extends AbstractJarAnalyzerTestCase {
 
     @Test
     void closeCanBeUsedByTryWithResources() throws Exception {
-        JarAnalyzer closedAnalyzer;
-        JarEntry entry;
         try (JarAnalyzer analyzer = getJarAnalyzer("codec.jar")) {
-            closedAnalyzer = analyzer;
-            entry = analyzer.getEntries().get(0);
+            JarEntry entry = analyzer.getEntries().get(0);
             try (InputStream stream = analyzer.getEntryInputStream(entry)) {
                 assertTrue(stream.read() >= 0);
             }
-        }
 
-        assertThrows(IOException.class, () -> closedAnalyzer.getEntryInputStream(entry));
+            analyzer.close();
+            assertThrows(IOException.class, () -> analyzer.getEntryInputStream(entry));
+        }
     }
 
     @Test
