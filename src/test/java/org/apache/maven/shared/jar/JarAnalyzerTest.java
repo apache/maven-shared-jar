@@ -110,9 +110,6 @@ class JarAnalyzerTest extends AbstractJarAnalyzerTestCase {
             try (InputStream stream = analyzer.getEntryInputStream(entry)) {
                 assertTrue(stream.read() >= 0);
             }
-
-            analyzer.close();
-            assertThrows(IOException.class, () -> analyzer.getEntryInputStream(entry));
         }
     }
 

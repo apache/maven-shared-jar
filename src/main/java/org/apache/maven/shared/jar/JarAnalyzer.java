@@ -116,11 +116,7 @@ public class JarAnalyzer implements Closeable {
      * @throws java.io.IOException if there is a problem opening the individual entry
      */
     public InputStream getEntryInputStream(JarEntry entry) throws IOException {
-        try {
-            return jarFile.getInputStream(entry);
-        } catch (IllegalStateException e) {
-            throw new IOException("The JAR file is closed", e);
-        }
+        return jarFile.getInputStream(entry);
     }
 
     /**
