@@ -19,9 +19,10 @@
 package org.apache.maven.shared.jar.identification.exposers;
 
 import java.io.File;
-import java.io.FileOutputStream;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.List;
 import java.util.jar.JarEntry;
@@ -64,9 +65,10 @@ class TextFileExposerTest {
     }
 
     private File createJarWithVersionFile(String entryName, String content) throws IOException {
-        File file = File.createTempFile("text-file-exposer-test", ".jar");
+        Path path = Files.createTempFile("text-file-exposer-test", ".jar");
+        File file = path.toFile();
         file.deleteOnExit();
-        try (JarOutputStream jos = new JarOutputStream(new FileOutputStream(file))) {
+        try (JarOutputStream jos = new JarOutputStream(Files.newOutputStream(path))) {
             jos.putNextEntry(new JarEntry(entryName));
             jos.write(content.getBytes(StandardCharsets.UTF_8));
             jos.closeEntry();
