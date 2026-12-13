@@ -19,7 +19,6 @@
 package org.apache.maven.shared.jar.identification.exposers;
 
 import java.io.File;
-import java.io.FileOutputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.jar.JarEntry;
@@ -39,10 +38,11 @@ class FilenameExposerTest {
 
     private JarIdentification expose(String jarName) throws Exception {
         Path dir = Files.createTempDirectory("filename-exposer");
-        File jarFile = new File(dir.toFile(), jarName);
+        Path jarPath = dir.resolve(jarName);
+        File jarFile = jarPath.toFile();
         jarFile.deleteOnExit();
 
-        try (JarOutputStream jos = new JarOutputStream(new FileOutputStream(jarFile))) {
+        try (JarOutputStream jos = new JarOutputStream(Files.newOutputStream(jarPath))) {
             jos.putNextEntry(new JarEntry("README"));
             jos.write(new byte[] {1});
             jos.closeEntry();
